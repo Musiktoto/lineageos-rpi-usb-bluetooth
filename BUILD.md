@@ -66,4 +66,6 @@ Danach im Testfenster ohne USB-Stick neu starten und das interne Bluetooth prüf
 
 ## OTA
 
-`update.json` und `CHANGELOG.md` liegen für den vorgesehenen Branch `main` bereit. Die ZIP-URL verweist auf das Release-Asset `usb_bluetooth-v1.1.0.zip` unter Tag `v1.1.0` im Repository `Musiktoto/lineageos-rpi-usb-bluetooth`. Vor einer Freigabe den kompletten Hardwaretest durchführen und die Weitergaberechte für die mitgelieferte Firmware und die Kernelmodule klären.
+`update.json` und `CHANGELOG.md` liegen für den vorgesehenen Branch `main` bereit. Die ZIP-URL verweist auf das Release-Asset `usb_bluetooth-v1.1.0.zip` unter Tag `v1.1.0` im Repository `Musiktoto/lineageos-rpi-usb-bluetooth`. Das Repository ist privat. Ein automatischer Abruf der JSON- und ZIP-URLs durch Magisk ohne GitHub-Authentifizierung ist daher nicht verfügbar. Keine Zugangstokens in `module.prop`, `update.json` oder die ZIP aufnehmen. Berechtigte Nutzer laden das freigegebene ZIP angemeldet über GitHub Releases und installieren es manuell in Magisk.
+
+Vor einer Freigabe den kompletten Hardwaretest durchführen und die Weitergaberechte für die mitgelieferte Firmware und die Kernelmodule einschließlich etwaiger Quellcodepflichten und Lizenzhinweise klären. Die echte Modul-ZIP und eine SHA-256-Prüfsumme als Release-Assets anhängen; die automatisch erzeugten Quellcodearchive sind keine installierbaren Magisk-Pakete.
