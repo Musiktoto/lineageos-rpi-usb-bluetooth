@@ -1,0 +1,30 @@
+# v1.1.0 release preparation
+
+Status: candidate; not cleared for distribution.
+
+## Confirmed
+
+- Magisk module `usb_bluetooth` v1.1.0 (versionCode 110) was found installed on the maintainer's Raspberry Pi 4 on 2026-12-19.
+- Its module metadata, kernel-release file and service script match the repository Git blobs exactly.
+- The three kernel driver binaries and two Realtek firmware files match the SHA-256 values in `build.sh`.
+- A local installation ZIP was reconstructed from the device backup, with the original `customize.sh` restored from the repository. All ten file entries were validated. The reconstructed ZIP is not a distributed release.
+
+Target: LineageOS 24 / Android 17, arm64, kernel `6.18.62-g6a08ef0fe6e1-v8`.
+
+## Distribution checklist
+
+- [x] Recover installed module files and verify release inputs.
+- [ ] Record boot log, HCI mapping and Bluetooth state; complete the hardware test plan in [BUILD.md](BUILD.md).
+- [ ] Confirm exact corresponding kernel source, any patches, build configuration and instructions; provide the applicable GPL license and complete corresponding source as required for binary distribution.
+- [ ] Confirm exact provenance of Realtek firmware and include its redistribution notices.
+- [ ] Exclude Broadcom firmware unless redistribution rights are independently established. Design and test a local firmware provisioning step before distributing a variant for Kinivo BTD-400.
+- [ ] Build and validate the distribution ZIP and publish its own SHA-256 checksum.
+- [ ] Create the private release with final assets and notes.
+
+## Third-party components
+
+- Linux kernel: [kernel licensing documentation](https://www.kernel.org/doc/html/latest/process/license-rules.html). The matching source revision and build changes still need to be identified.
+- Realtek RTL8761BU firmware: [linux-firmware WHENCE](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware/+/edf9a2b4e1fb70ca7d6f04a0a0a3d95ebb64a3d7/WHENCE) identifies these filenames; [Realtek firmware license](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware.git/+/6d5c4e499d32e5324950dbecbe70cca8f0bc2c93/LICENCE.rtlwifi_firmware.txt) permits unmodified binary redistribution with conditions. Verify the exact recovered files' origin.
+- Broadcom BCM20702A1: the recovered file's MD5 is `3bdef9e78561f521efb303220982bdeb`, matching the [device list](https://github.com/winterheart/broadcom-bt-firmware/blob/master/DEVICES.md). Its [published license](https://github.com/winterheart/broadcom-bt-firmware/blob/master/LICENSE.broadcom_bcm20702) restricts copying and redistribution. Do not bundle this file for other users without appropriate permission.
+
+The module remains private. Manual Magisk installation via an authenticated GitHub download is the intended access-controlled distribution method.
