@@ -15,7 +15,7 @@ The configuration enables the USB Bluetooth driver, Intel and Realtek helper mod
 
 ## Historical build commands
 
-These are the build invocations recovered from the original build workflow. Exact toolchain paths and output byte-for-byte correspondence still need validation from the original WSL build files.
+These are the build invocations recovered from the original build workflow. Exact toolchain paths still need documentation. On 2026-12-19, SHA-256 checksums of all three original WSL build outputs were confirmed byte-for-byte identical to the drivers recovered from the installed module.
 
 ```bash
 BASE="$HOME/lineage24-bluetooth"
@@ -28,5 +28,13 @@ make -j1 O="$NEW" ARCH=arm64 LLVM=1 LOCALVERSION= KBUILD_GENDWARFKSYMS_STABLE=1 
 ```
 
 Expected output files: `drivers/bluetooth/btusb.ko`, `drivers/bluetooth/btintel.ko` and `drivers/bluetooth/btrtl.ko` below the build output directory. Their expected SHA-256 checksums are recorded in [build.sh](../build.sh) at the repository root.
+
+Verified WSL build output SHA-256 checksums:
+
+| File | SHA-256 |
+| --- | --- |
+| `btusb.ko` | `550c450426a655ac807016c7341550bd7fcbb457f895cb707eeb220d28bd9943` |
+| `btintel.ko` | `55464190037ef5720e4da26c05246505b8cd98934a017f9360b49a86cd27ca42` |
+| `btrtl.ko` | `9863fcbde35a8f4abf649078a3325f17c479e73a4660ee1e8a30eb21af584ddd` |
 
 The config references the kernel's module-signing key path; do not copy private signing keys to GitHub. Module binaries and firmware must not be distributed until the applicable licensing requirements and complete corresponding source package are satisfied.
