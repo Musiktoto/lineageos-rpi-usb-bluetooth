@@ -14,6 +14,10 @@ Status: candidate; not cleared for distribution.
 
 Target: LineageOS 24 / Android 17, arm64, kernel `6.18.62-g6a08ef0fe6e1-v8`.
 
+## Kernel source revision
+
+The maintainer confirmed the original WSL kernel checkout has a clean working tree at [raspberry-vanilla/android_kernel_brcm_rpi, commit 6a08ef0fe6e13a095a6f8af335c94d19331232f2](https://github.com/raspberry-vanilla/android_kernel_brcm_rpi/commit/6a08ef0fe6e13a095a6f8af335c94d19331232f2). The commit is accessible on GitHub and matches the kernel release suffix. The original build configuration and exact binary correspondence still need verification.
+
 ## Distribution checklist
 
 - [x] Recover installed module files and verify release inputs.
@@ -29,7 +33,7 @@ Target: LineageOS 24 / Android 17, arm64, kernel `6.18.62-g6a08ef0fe6e1-v8`.
 
 ## Third-party components
 
-- Linux kernel: [kernel licensing documentation](https://www.kernel.org/doc/html/latest/process/license-rules.html). The matching source revision and build changes still need to be identified.
+- Linux kernel: [kernel licensing documentation](https://www.kernel.org/doc/html/latest/process/license-rules.html). The upstream source commit has been identified; the build configuration, any build-time input changes, and complete corresponding source package still need to be verified.
 - Realtek RTL8761BU firmware: [linux-firmware WHENCE](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware/+/edf9a2b4e1fb70ca7d6f04a0a0a3d95ebb64a3d7/WHENCE) identifies these filenames; [Realtek firmware license](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware.git/+/6d5c4e499d32e5324950dbecbe70cca8f0bc2c93/LICENCE.rtlwifi_firmware.txt) permits unmodified binary redistribution with conditions. Verify the exact recovered files' origin.
 - Broadcom BCM20702A1: the recovered file's MD5 is `3bdef9e78561f521efb303220982bdeb`, matching the [device list](https://github.com/winterheart/broadcom-bt-firmware/blob/master/DEVICES.md). Its [published license](https://github.com/winterheart/broadcom-bt-firmware/blob/master/LICENSE.broadcom_bcm20702) restricts copying and redistribution. Do not bundle this file for other users without appropriate permission.
 
