@@ -16,7 +16,7 @@ Target: LineageOS 24 / Android 17, arm64, kernel `6.18.62-g6a08ef0fe6e1-v8`.
 
 ## Kernel source revision
 
-The maintainer confirmed the original WSL kernel checkout has a clean working tree at [raspberry-vanilla/android_kernel_brcm_rpi, commit 6a08ef0fe6e13a095a6f8af335c94d19331232f2](https://github.com/raspberry-vanilla/android_kernel_brcm_rpi/commit/6a08ef0fe6e13a095a6f8af335c94d19331232f2). The commit is accessible on GitHub and matches the kernel release suffix. The original build configuration has been recovered and is recorded in [kernel-source/BUILD-PROVENANCE.md](kernel-source/BUILD-PROVENANCE.md). The exact binary correspondence and complete source distribution package still need verification.
+The maintainer confirmed the original WSL kernel checkout has a clean working tree at [raspberry-vanilla/android_kernel_brcm_rpi, commit 6a08ef0fe6e13a095a6f8af335c94d19331232f2](https://github.com/raspberry-vanilla/android_kernel_brcm_rpi/commit/6a08ef0fe6e13a095a6f8af335c94d19331232f2). The commit is accessible on GitHub and matches the kernel release suffix. The original build configuration has been recovered and is recorded in [kernel-source/BUILD-PROVENANCE.md](kernel-source/BUILD-PROVENANCE.md). The SHA-256 checksums of the three original WSL build outputs were confirmed identical to the recovered module's drivers on 2026-12-19. The complete corresponding source package still needs preparation.
 
 ## Distribution checklist
 
@@ -25,7 +25,8 @@ The maintainer confirmed the original WSL kernel checkout has a clean working tr
 - [x] Confirm active adapter USB ID: TP-Link UB600 (`37ad:0600`).
 - [x] Confirm remote-control operation and automatic reconnection after startup with the TP-Link UB600 (maintainer-reported).
 - [ ] Complete the remaining hardware tests in [BUILD.md](BUILD.md), including the Kinivo and rollback scenarios.
-- [ ] Confirm exact corresponding kernel source, any patches, build configuration and instructions; provide the applicable GPL license and complete corresponding source as required for binary distribution.
+- [x] Confirm exact upstream kernel commit, original clean working tree, build configuration and SHA-256 correspondence of all three original build outputs with the installed module.
+- [ ] Prepare the complete corresponding source package and applicable license notices before binary distribution.
 - [ ] Confirm exact provenance of Realtek firmware and include its redistribution notices.
 - [ ] Exclude Broadcom firmware unless redistribution rights are independently established. Design and test a local firmware provisioning step before distributing a variant for Kinivo BTD-400.
 - [ ] Build and validate the distribution ZIP and publish its own SHA-256 checksum.
