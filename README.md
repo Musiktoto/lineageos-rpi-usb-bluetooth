@@ -2,7 +2,7 @@
 
 A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth controller to a supported external USB Bluetooth dongle during boot.
 
-**Current version:** 1.1.0 (versionCode 110) — release candidate; full installation and reboot validation pending.
+**Current version:** 1.1.0 (versionCode 110) — release candidate; installed module recovered and verified, full hardware validation and distribution clearance pending.
 
 ## Compatibility
 
@@ -19,7 +19,7 @@ A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth contro
 | Kinivo BTD-400 | `0a5c:21e8` | Broadcom BCM20702A1 |
 | TP-Link UB600 | `37ad:0600` | Realtek RTL8761BU |
 
-The UB600 was successfully initialized with the matching kernel drivers and firmware in a manual test. The complete v1.1.0 module still needs hardware validation. Other devices, chipsets and kernel releases are not supported by this build; USB IDs may vary between hardware revisions.
+The UB600 was successfully initialized with the matching kernel drivers and firmware in a manual test. The complete v1.1.0 module is installed on the maintainer's device; the full hardware validation checklist remains open. Other devices, chipsets and kernel releases are not supported by this build; USB IDs may vary between hardware revisions.
 
 ## What the module does
 
@@ -50,7 +50,7 @@ The repository contains Magisk update metadata as a preparation for OTA updates.
 
 ## Building and release status
 
-See [BUILD.md](BUILD.md) for the local build procedure, checksums, test plan and rollback. See [CHANGELOG.md](CHANGELOG.md) for changes.
+See [BUILD.md](BUILD.md) for the local build procedure, checksums, test plan and rollback. See [CHANGELOG.md](CHANGELOG.md) for changes and [RELEASE.md](RELEASE.md) for the release preparation status and third-party licensing checklist.
 
 Before publishing an installable release:
 
