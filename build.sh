@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Musiktoto
 set -euo pipefail
 
 src=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -24,6 +26,7 @@ verify() {
 mkdir -p "$package"/{drivers,firmware/rtl_bt,licenses}
 # Supply the original Realtek license alongside the verified upstream firmware.
 install -m 0644 "$inputs/LICENCE.rtlwifi_firmware.txt" "$package/licenses/LICENCE.rtlwifi_firmware.txt"
+install -m 0644 "$src/LICENSE" "$package/licenses/GPL-2.0.txt"
 for file in module.prop kernel-release customize.sh service.sh; do
     install -m 0644 "$src/module/$file" "$package/$file"
 done

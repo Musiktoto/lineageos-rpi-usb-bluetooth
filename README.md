@@ -62,3 +62,7 @@ Before publishing an installable release:
 - Attach the validated module ZIP and its SHA-256 checksum to the versioned release.
 
 This project is independent of LineageOS, KonstaKANG and Magisk.
+
+## License
+
+Project scripts are licensed under [GPL-2.0-only](LICENSE). Kernel drivers retain their original upstream license notices and corresponding source. Firmware is separately licensed; see [RELEASE.md](RELEASE.md) and [FIRMWARE.md](FIRMWARE.md).

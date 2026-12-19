@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Musiktoto
 MODDIR=${0%/*}
 exec > /data/adb/usb_bluetooth.log 2>&1
 date

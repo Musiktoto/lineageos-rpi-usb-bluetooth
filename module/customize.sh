@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Musiktoto
 [ "$BOOTMODE" = true ] || abort "Use the Magisk app in Android."
 [ "$ARCH" = arm64 ] || abort "This build requires arm64."
 SUPPORTED_KERNEL=$(cat "$MODPATH/kernel-release") || abort "Missing kernel release."
