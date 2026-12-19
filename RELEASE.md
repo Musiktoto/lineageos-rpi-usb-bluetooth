@@ -10,7 +10,7 @@ Status: candidate; not cleared for distribution.
 - A local installation ZIP was reconstructed from the device backup, with the original `customize.sh` restored from the repository. All ten file entries were validated. The reconstructed ZIP is not a distributed release.
 
 - Boot verification on 2026-12-19: the installed v1.1.0 service logged kernel `6.18.62-g6a08ef0fe6e1-v8`, successful Android Bluetooth disable/enable and `USB Bluetooth ON via hci1`.
-- The live sysfs Bluetooth listing contained only `hci1`, attached to USB interface `1-1.4:1.0`. SELinux was `Permissive`. The active USB ID was confirmed as `37ad:0600` (TP-Link UB600 / RTL8761BU). Remote-control operation in this boot still needs confirmation.
+- The live sysfs Bluetooth listing contained only `hci1`, attached to USB interface `1-1.4:1.0`. SELinux was `Permissive`. The active USB ID was confirmed as `37ad:0600` (TP-Link UB600 / RTL8761BU). The maintainer confirmed that the Bluetooth remote control now responds immediately after startup, with no need to enter pairing mode again.
 
 Target: LineageOS 24 / Android 17, arm64, kernel `6.18.62-g6a08ef0fe6e1-v8`.
 
@@ -19,7 +19,8 @@ Target: LineageOS 24 / Android 17, arm64, kernel `6.18.62-g6a08ef0fe6e1-v8`.
 - [x] Recover installed module files and verify release inputs.
 - [x] Record successful boot log, USB-only HCI mapping and SELinux mode on the maintainer's device.
 - [x] Confirm active adapter USB ID: TP-Link UB600 (`37ad:0600`).
-- [ ] Confirm remote-control operation; complete the remaining hardware tests in [BUILD.md](BUILD.md).
+- [x] Confirm remote-control operation and automatic reconnection after startup with the TP-Link UB600 (maintainer-reported).
+- [ ] Complete the remaining hardware tests in [BUILD.md](BUILD.md), including the Kinivo and rollback scenarios.
 - [ ] Confirm exact corresponding kernel source, any patches, build configuration and instructions; provide the applicable GPL license and complete corresponding source as required for binary distribution.
 - [ ] Confirm exact provenance of Realtek firmware and include its redistribution notices.
 - [ ] Exclude Broadcom firmware unless redistribution rights are independently established. Design and test a local firmware provisioning step before distributing a variant for Kinivo BTD-400.
