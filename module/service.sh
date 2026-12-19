@@ -2,7 +2,7 @@
 MODDIR=${0%/*}
 exec > /data/adb/usb_bluetooth.log 2>&1
 date
-echo "USB Bluetooth 1.1.0: $(uname -r)"
+echo "USB Bluetooth 1.1.1: $(uname -r)"
 [ "$(uname -r)" = "$(cat "$MODDIR/kernel-release")" ] || {
     echo "Kernel mismatch; skipping"
     exit 1
@@ -156,6 +156,29 @@ if ! wait_for 6 find_usb; then
     echo "No unique supported USB adapter; leaving internal Bluetooth active"
     exit 0
 fi
+# Verify the firmware needed by the selected adapter before touching Android Bluetooth.
+# Broadcom firmware is intentionally not bundled in distributed packages.
+firmware_matches() {
+    local actual
+    [ -s "$1" ] && actual=$(sha256sum "$1") || return 1
+    [ "${actual%% *}" = "$2" ]
+}
+
+case "$(cat "$TARGET/idVendor"):$(cat "$TARGET/idProduct")" in
+    0a5c:21e8)
+        firmware_matches "$MODDIR/firmware/brcm/BCM20702A1-0a5c-21e8.hcd" \
+            521d4297ffb1f055e600abeb3ce7a2062956ec158af38cc361da68d6136b1e4f ||
+            stop "Kinivo firmware missing or checksum mismatch; leaving internal Bluetooth unchanged"
+        ;;
+    37ad:0600)
+        firmware_matches "$MODDIR/firmware/rtl_bt/rtl8761bu_fw.bin" \
+            1d7a9597349ad89344fa16c1913d3e39e9a12e966e417ca16871bc79bbe59edb &&
+        firmware_matches "$MODDIR/firmware/rtl_bt/rtl8761bu_config.bin" \
+            6c28a3f07c6a30ed208c4b64862a23f02b7d93543ea980edd24df16bab45095f ||
+            stop "Realtek firmware missing or checksum mismatch; leaving internal Bluetooth unchanged"
+        ;;
+    *) stop "USB adapter changed; leaving internal Bluetooth unchanged" ;;
+esac
 [ -e "$UART/$INTERNAL" ] || stop "Expected internal UART binding missing"
 case "$(timeout -k 1 4 /system/bin/settings get global bluetooth_on)" in
     0|2) echo "Bluetooth disabled by Android settings; leaving it disabled"; exit 0 ;;

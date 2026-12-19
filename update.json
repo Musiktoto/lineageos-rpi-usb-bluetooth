@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "versionCode": 110,
-  "zipUrl": "https://github.com/Musiktoto/lineageos-rpi-usb-bluetooth/releases/download/v1.1.0/usb_bluetooth-v1.1.0.zip",
+  "version": "1.1.1",
+  "versionCode": 111,
+  "zipUrl": "https://github.com/Musiktoto/lineageos-rpi-usb-bluetooth/releases/download/v1.1.1/usb_bluetooth-v1.1.1.zip",
   "changelog": "https://raw.githubusercontent.com/Musiktoto/lineageos-rpi-usb-bluetooth/main/CHANGELOG.md"
 }

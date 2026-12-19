@@ -1,7 +1,7 @@
 id=usb_bluetooth
 name=USB Bluetooth for LineageOS
-version=1.1.0
-versionCode=110
+version=1.1.1
+versionCode=111
 author=Musiktoto
-description=Kinivo BTD-400 and TP-Link UB600 support for LineageOS on Raspberry Pi 4
+description=TP-Link UB600 and optional Kinivo BTD-400 firmware support for LineageOS on Raspberry Pi 4
 updateJson=https://raw.githubusercontent.com/Musiktoto/lineageos-rpi-usb-bluetooth/main/update.json

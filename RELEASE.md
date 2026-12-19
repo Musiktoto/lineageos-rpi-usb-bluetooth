@@ -39,3 +39,7 @@ The maintainer confirmed the original WSL kernel checkout has a clean working tr
 - Broadcom BCM20702A1: the recovered file's MD5 is `3bdef9e78561f521efb303220982bdeb`, matching the [device list](https://github.com/winterheart/broadcom-bt-firmware/blob/master/DEVICES.md). Its [published license](https://github.com/winterheart/broadcom-bt-firmware/blob/master/LICENSE.broadcom_bcm20702) restricts copying and redistribution. Do not bundle this file for other users without appropriate permission.
 
 The module remains private. Manual Magisk installation via an authenticated GitHub download is the intended access-controlled distribution method.
+
+## v1.1.1 public-release candidate
+
+The existing tested 1.1.0 backup remains unchanged. This candidate omits Broadcom firmware, verifies required firmware before switching Bluetooth, and preserves a matching local Kinivo firmware on update. The candidate must pass a hardware test before publication. Source archive `kernel-source-v1.1.0.tar.gz` was recovered on 2026-12-19 (264,650,016 bytes, SHA-256 `8b42f0b8f5c35fa7c4b1e7e55f0e19c3c56dca20ce6b2dbb2a70c0b1b050e015`); the archive contains the upstream kernel source including the three driver source files and GPL license. Attach it alongside the candidate's final binaries. The Realtek firmware's exact upstream origin and license notice require verification before distribution.

@@ -2,7 +2,7 @@
 
 A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth controller to a supported external USB Bluetooth dongle during boot.
 
-**Current version:** 1.1.0 (versionCode 110) — release candidate; installed module recovered and verified, full hardware validation and distribution clearance pending.
+**Current version:** 1.1.1 (versionCode 111) — release candidate; the previous 1.1.0 was successfully tested with UB600.
 
 ## Compatibility
 
@@ -16,7 +16,7 @@ A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth contro
 
 | USB dongle | USB ID | Chipset |
 | --- | --- | --- |
-| Kinivo BTD-400 | `0a5c:21e8` | Broadcom BCM20702A1 |
+| Kinivo BTD-400 | `0a5c:21e8` | Broadcom BCM20702A1 (user-supplied firmware required) |
 | TP-Link UB600 | `37ad:0600` | Realtek RTL8761BU |
 
 The UB600 was successfully initialized with the matching kernel drivers and firmware in a manual test. The complete v1.1.0 module is installed on the maintainer's device; the full hardware validation checklist remains open. Other devices, chipsets and kernel releases are not supported by this build; USB IDs may vary between hardware revisions.
@@ -33,6 +33,8 @@ This is not a full LineageOS system OTA or recovery-flashable ROM. It is a Magis
 
 ## Installation (once the tested ZIP is available)
 
+For Kinivo users, follow [FIRMWARE.md](FIRMWARE.md) before installation. Broadcom firmware is never bundled. The TP-Link UB600 does not require the optional file.
+
 1. Verify the supported kernel with `adb shell uname -r` and make sure root ADB or an independent USB keyboard is available for recovery.
 2. Back up the current installation. Download the actual module ZIP from [Releases](https://github.com/Musiktoto/lineageos-rpi-usb-bluetooth/releases), not GitHub's automatically generated source archive.
 3. Verify its SHA-256 checksum against the release's published checksum.
@@ -44,9 +46,9 @@ If the module causes problems, disable it in Magisk and reboot. For root-ADB rec
 
 ## Private distribution and module updates
 
-This repository is intentionally private. No public downloads are provided. Access is granted individually by the repository owner on request.
+This repository remains private during preparation for a possible public release. Public downloads and Magisk OTA updates are planned only after validation and licensing review.
 
-The repository contains Magisk update metadata as a preparation for OTA updates. A private GitHub repository requires authenticated access, so the existing raw GitHub and release URLs cannot be assumed to work with Magisk's automatic update checker. Do not embed GitHub tokens in the module or update metadata. For private distribution, download the approved ZIP while signed in to GitHub and install it manually through Magisk.
+The repository contains Magisk update metadata as preparation for OTA updates. Once the release has been published and the repository is public, Magisk can retrieve this metadata without authentication. A user-provided verified Kinivo firmware is preserved during module updates. A private GitHub repository requires authenticated access, so the existing raw GitHub and release URLs cannot be assumed to work with Magisk's automatic update checker. Do not embed GitHub tokens in the module or update metadata. For private distribution, download the approved ZIP while signed in to GitHub and install it manually through Magisk.
 
 ## Building and release status
 

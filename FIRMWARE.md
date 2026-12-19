@@ -1,6 +1,6 @@
 # Optional Broadcom firmware for Kinivo BTD-400
 
-This guide describes the planned private distribution variant. The final distribution ZIP is not yet available or hardware-validated.
+This guide describes the planned private distribution variant. The v1.1.1 candidate is being prepared; wait for its hardware-validated release before installation.
 
 The TP-Link UB600 uses Realtek firmware and does not require the Broadcom file. For Kinivo BTD-400 (USB ID `0a5c:21e8`), the user must obtain the appropriate Broadcom firmware independently from a source they are authorized to use. It is not included in the proposed shared ZIP due to redistribution restrictions.
 
@@ -36,4 +36,4 @@ The [device identification list](https://github.com/winterheart/broadcom-bt-firm
 8. Test the archive in 7-Zip. Its checksum will differ from the original release ZIP because the local firmware file was added.
 9. Follow the [installation and recovery instructions](README.md) to install your personalized ZIP through Magisk and reboot with the Kinivo adapter connected.
 
-This procedure does not apply to a release explicitly limited to the TP-Link UB600. The final release must explicitly state that optional Kinivo provisioning is supported before following these steps.
+v1.1.1 verifies the firmware checksum before switching controllers and attempts to preserve a verified local copy on Magisk updates. If the file is absent or invalid, the module leaves the internal Bluetooth controller unchanged. This behavior requires hardware validation before publication.

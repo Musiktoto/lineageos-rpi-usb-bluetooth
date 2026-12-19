@@ -2,13 +2,12 @@
 set -euo pipefail
 
 src=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-inputs=${1:-/mnt/c/LineageOS/Bluetooth-v1.1.0}
-backup=${2:-/mnt/c/LineageOS/usb_bluetooth-v1.0.0-backup.tar.gz}
-destination=${3:-"$src"}
-archive=usb_bluetooth-v1.1.0.zip
+inputs=${1:?Usage: bash build.sh input-directory destination-directory}
+destination=${2:?Usage: bash build.sh input-directory destination-directory}
+archive=usb_bluetooth-v1.1.1.zip
 kernel=$(cat "$src/module/kernel-release")
 
-for tool in zip unzip modinfo sha256sum tar; do
+for tool in zip unzip modinfo sha256sum; do
     command -v "$tool" >/dev/null || { echo "Werkzeug fehlt: $tool" >&2; exit 1; }
 done
 mkdir -p -- "$destination"
@@ -22,8 +21,9 @@ verify() {
     printf '%s  %s\n' "$1" "$2" | sha256sum --strict -c -
 }
 
-verify 5920f730dce1689993700621a875727165e4ebebec1bcd72e4e8ae78a2637dca "$backup"
-mkdir -p "$package"/{drivers,firmware/brcm,firmware/rtl_bt}
+mkdir -p "$package"/{drivers,firmware/rtl_bt,licenses}
+# Supply the original Realtek license alongside the verified upstream firmware.
+install -m 0644 "$inputs/LICENCE.rtlwifi_firmware.txt" "$package/licenses/LICENCE.rtlwifi_firmware.txt"
 for file in module.prop kernel-release customize.sh service.sh; do
     install -m 0644 "$src/module/$file" "$package/$file"
 done
@@ -50,10 +50,7 @@ done <<'SUMS'
 550c450426a655ac807016c7341550bd7fcbb457f895cb707eeb220d28bd9943 btusb.ko
 SUMS
 
-brcm=firmware/brcm/BCM20702A1-0a5c-21e8.hcd
-tar -xOzf "$backup" "usb_bluetooth/$brcm" > "$package/$brcm"
-[[ $(wc -c < "$package/$brcm") -eq 35934 ]]
-chmod 0644 "$package/$brcm"
+# Never bundle Broadcom firmware. Users may provision a verified file locally.
 
 (cd "$package" && zip -q -X -r "$stage/$archive" .)
 unzip -t "$stage/$archive"

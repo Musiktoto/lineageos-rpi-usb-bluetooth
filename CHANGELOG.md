@@ -1,5 +1,13 @@
 # USB Bluetooth for LineageOS
 
+## 1.1.1 (release candidate)
+
+- Broadcom firmware is no longer included in the distributable package.
+- Validates the selected adapter's firmware before switching away from internal Bluetooth.
+- Keeps a verified user-provided Kinivo firmware during a Magisk module update.
+- Keeps the same three tested kernel drivers, module ID and kernel compatibility.
+- Adds corresponding kernel source and third-party license release preparation.
+
 ## 1.1.0
 
 - Unterstützt Kinivo BTD-400 und TP-Link UB600 (RTL8761BU).
