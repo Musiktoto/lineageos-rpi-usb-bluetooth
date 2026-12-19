@@ -4,7 +4,7 @@ Lokaler Testbuild für den Raspberry Pi 4 mit Kernel `6.18.62-g6a08ef0fe6e1-v8`.
 
 ## In WSL bauen
 
-Im Verzeichnis mit `build.sh` ausführen. Das Input-Verzeichnis muss die drei `.ko`-Dateien, die beiden Realtek-Firmwaredateien in `firmware/rtl_bt/` und die unveränderte `LICENCE.rtlwifi_firmware.txt` enthalten.
+Im Verzeichnis mit `build.sh` ausführen. Das Input-Verzeichnis muss die drei `.ko`-Dateien, die beiden Realtek-Firmwaredateien in `firmware/rtl_bt/` enthalten. Der originalgetreue Realtek-Lizenztext wird automatisch aus `licenses/LICENCE.rtlwifi_firmware.txt` übernommen.
 
 ```bash
 mkdir -p "$PWD/dist"

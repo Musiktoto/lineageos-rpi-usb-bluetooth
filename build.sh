@@ -24,8 +24,8 @@ verify() {
 }
 
 mkdir -p "$package"/{drivers,firmware/rtl_bt,licenses}
-# Supply the original Realtek license alongside the verified upstream firmware.
-install -m 0644 "$inputs/LICENCE.rtlwifi_firmware.txt" "$package/licenses/LICENCE.rtlwifi_firmware.txt"
+# Attach the original Realtek license from the verified upstream firmware revision.
+install -m 0644 "$src/licenses/LICENCE.rtlwifi_firmware.txt" "$package/licenses/LICENCE.rtlwifi_firmware.txt"
 install -m 0644 "$src/LICENSE" "$package/licenses/GPL-2.0.txt"
 for file in module.prop kernel-release customize.sh service.sh; do
     install -m 0644 "$src/module/$file" "$package/$file"
