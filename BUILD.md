@@ -1,10 +1,10 @@
-# USB Bluetooth for LineageOS 1.1.1 (candidate)
+# USB Bluetooth for LineageOS 1.1.1 (pre-release)
 
 Lokaler Testbuild für den Raspberry Pi 4 mit Kernel `6.18.62-g6a08ef0fe6e1-v8`. Modul-ID `usb_bluetooth`, VersionCode `111`.
 
 ## In WSL bauen
 
-Im Verzeichnis mit `build.sh` ausführen. Das Input-Verzeichnis muss die drei `.ko`-Dateien, die beiden Realtek-Firmwaredateien in `firmware/rtl_bt/` enthalten. Der originalgetreue Realtek-Lizenztext wird automatisch aus `licenses/LICENCE.rtlwifi_firmware.txt` übernommen.
+Im Verzeichnis mit `build.sh` ausführen. Das Input-Verzeichnis muss die drei `.ko`-Dateien in `drivers/` und die beiden Realtek-Firmwaredateien in `firmware/rtl_bt/` enthalten. Der originalgetreue Realtek-Lizenztext wird automatisch aus `licenses/LICENCE.rtlwifi_firmware.txt` übernommen.
 
 ```bash
 mkdir -p "$PWD/dist"
@@ -65,6 +65,6 @@ Danach im Testfenster ohne USB-Stick neu starten und das interne Bluetooth prüf
 
 ## OTA
 
-`update.json` und `CHANGELOG.md` liegen für den vorgesehenen Branch `main` bereit. Die ZIP-URL verweist auf das Release-Asset `usb_bluetooth-v1.1.1.zip` unter Tag `v1.1.1` im Repository `Musiktoto/lineageos-rpi-usb-bluetooth`. Das Repository ist privat. Ein automatischer Abruf der JSON- und ZIP-URLs durch Magisk ohne GitHub-Authentifizierung ist daher nicht verfügbar. Keine Zugangstokens in `module.prop`, `update.json` oder die ZIP aufnehmen. Berechtigte Nutzer laden das freigegebene ZIP angemeldet über GitHub Releases und installieren es manuell in Magisk.
+`update.json` und `CHANGELOG.md` liegen für den vorgesehenen Branch `main` bereit. Die ZIP-URL verweist auf das Release-Asset `usb_bluetooth-v1.1.1.zip` unter Tag `v1.1.1` im Repository `Musiktoto/lineageos-rpi-usb-bluetooth`. Nach Veröffentlichung und Umstellung des Repositorys auf öffentlich sind beide URLs ohne GitHub-Authentifizierung abrufbar. Magisk kann dadurch auch die Vorabversion anbieten; sie ist ausdrücklich nur für Tester bestimmt. Der vollständige OTA-Abruf wurde noch nicht getestet. Keine Zugangstokens in `module.prop`, `update.json` oder die ZIP aufnehmen.
 
-Vor einer Freigabe den kompletten Hardwaretest durchführen und die Weitergaberechte für die mitgelieferte Firmware und die Kernelmodule einschließlich etwaiger Quellcodepflichten und Lizenzhinweise klären. Die echte Modul-ZIP und eine SHA-256-Prüfsumme als Release-Assets anhängen; die automatisch erzeugten Quellcodearchive sind keine installierbaren Magisk-Pakete.
+Vor einer stabilen Freigabe den kompletten Hardwaretest durchführen. Die Vorabversion enthält die geprüfte Modul-ZIP, die SHA-256-Prüfsummen und den separat archivierten Kernel-Quellcode. Die automatisch erzeugten GitHub-Quellcodearchive sind keine installierbaren Magisk-Pakete.

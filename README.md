@@ -2,7 +2,7 @@
 
 A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth controller to a supported external USB Bluetooth dongle during boot.
 
-**Current version:** 1.1.1 (versionCode 111) — release candidate; v1.1.1 successfully installed and boot-tested with TP-Link UB600 on the maintainer's device.
+**Current version:** 1.1.1 (versionCode 111) — pre-release (not production-ready); successfully installed and boot-tested with TP-Link UB600 on the maintainer's device.
 
 ## Compatibility
 
@@ -31,7 +31,7 @@ The UB600 was successfully initialized with the matching kernel drivers and firm
 
 This is not a full LineageOS system OTA or recovery-flashable ROM. It is a Magisk module. Hot-plug switching after boot is not implemented.
 
-## Installation (once the tested ZIP is available)
+## Installation (pre-release for testing)
 
 For Kinivo users, follow [FIRMWARE.md](FIRMWARE.md) before installation. Broadcom firmware is never bundled. The TP-Link UB600 does not require the optional file.
 
@@ -44,22 +44,15 @@ For Kinivo users, follow [FIRMWARE.md](FIRMWARE.md) before installation. Broadco
 
 If the module causes problems, disable it in Magisk and reboot. For root-ADB recovery instructions, troubleshooting and the complete hardware-test plan, see [BUILD.md](BUILD.md). SELinux Enforcing compatibility is not yet verified.
 
-## Private distribution and module updates
+## Magisk module updates
 
-This repository remains private during preparation for a possible public release. Public downloads and Magisk OTA updates are planned only after validation and licensing review.
-
-The repository contains Magisk update metadata as preparation for OTA updates. Once the release has been published and the repository is public, Magisk can retrieve this metadata without authentication. A user-provided verified Kinivo firmware is preserved during module updates. A private GitHub repository requires authenticated access, so the existing raw GitHub and release URLs cannot be assumed to work with Magisk's automatic update checker. Do not embed GitHub tokens in the module or update metadata. For private distribution, download the approved ZIP while signed in to GitHub and install it manually through Magisk.
+The `update.json` on `main` points to the exact v1.1.1 release ZIP. Once the pre-release is published and the repository is public, the update metadata and ZIP can be retrieved without authentication. Magisk may offer this pre-release through its update checker; installing it is a choice for testers, not a production-ready upgrade. End-to-end OTA retrieval has not yet been tested. The installer is designed to preserve a verified user-provided Kinivo firmware, but this path has not yet been hardware-tested with v1.1.1. Never embed GitHub access tokens in the module or update metadata.
 
 ## Building and release status
 
 See [BUILD.md](BUILD.md) for the local build procedure, checksums, test plan and rollback. See [CHANGELOG.md](CHANGELOG.md) for changes and [RELEASE.md](RELEASE.md) for the release preparation status and third-party licensing checklist.
 
-Before publishing an installable release:
-
-- Build with the matching driver and firmware inputs and validate the generated ZIP.
-- Complete the hardware tests in BUILD.md, including the fallback to onboard Bluetooth.
-- Verify firmware and kernel-module redistribution permissions, applicable source obligations and required notices.
-- Attach the validated module ZIP and its SHA-256 checksum to the versioned release.
+The v1.1.1 pre-release is for testing on the exact listed kernel; the TP-Link UB600 boot test passed. The release includes the validated installation ZIP, SHA-256 checksums and corresponding upstream kernel source archive. The exact build configuration and known build commands are in [kernel-source/BUILD-PROVENANCE.md](kernel-source/BUILD-PROVENANCE.md). Complete the remaining hardware tests in BUILD.md, including Kinivo, fallback and SELinux Enforcing, before considering a production-ready release.
 
 This project is independent of LineageOS, KonstaKANG and Magisk.
 

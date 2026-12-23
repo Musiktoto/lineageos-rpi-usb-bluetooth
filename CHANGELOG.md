@@ -1,12 +1,13 @@
 # USB Bluetooth for LineageOS
 
-## 1.1.1 (release candidate)
+## 1.1.1 (pre-release)
 
 - Broadcom firmware is no longer included in the distributable package.
 - Validates the selected adapter's firmware before switching away from internal Bluetooth.
 - Keeps a verified user-provided Kinivo firmware during a Magisk module update.
 - Keeps the same three tested kernel drivers, module ID and kernel compatibility.
-- Adds corresponding kernel source and third-party license release preparation.
+- Provides corresponding kernel source and third-party license notices with the release.
+- UB600 boot-tested; Kinivo, fallback and SELinux Enforcing tests remain outstanding.
 
 ## 1.1.0
 
