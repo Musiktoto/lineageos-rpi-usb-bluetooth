@@ -2,7 +2,7 @@
 
 A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth controller to a supported external USB Bluetooth dongle during boot.
 
-**Current version:** 1.1.1 (versionCode 111) — release candidate; the previous 1.1.0 was successfully tested with UB600.
+**Current version:** 1.1.1 (versionCode 111) — release candidate; v1.1.1 successfully installed and boot-tested with TP-Link UB600 on the maintainer's device.
 
 ## Compatibility
 
@@ -19,7 +19,7 @@ A Magisk module that switches from the Raspberry Pi 4's onboard Bluetooth contro
 | Kinivo BTD-400 | `0a5c:21e8` | Broadcom BCM20702A1 (user-supplied firmware required) |
 | TP-Link UB600 | `37ad:0600` | Realtek RTL8761BU |
 
-The UB600 was successfully initialized with the matching kernel drivers and firmware in a manual test. The complete v1.1.0 module is installed on the maintainer's device; the full hardware validation checklist remains open. Other devices, chipsets and kernel releases are not supported by this build; USB IDs may vary between hardware revisions.
+The UB600 was successfully initialized with the matching kernel drivers and firmware. The maintainer installed and boot-tested v1.1.1 on 2026-12-23; the log confirmed `USB Bluetooth ON via hci1`. Kinivo with user-provided firmware and fallback paths have not yet been revalidated on hardware for v1.1.1. Other devices, chipsets and kernel releases are not supported by this build; USB IDs may vary between hardware revisions.
 
 ## What the module does
 
