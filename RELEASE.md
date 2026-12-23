@@ -43,3 +43,13 @@ The module remains private. Manual Magisk installation via an authenticated GitH
 ## v1.1.1 public-release candidate
 
 The existing tested 1.1.0 backup remains unchanged. This candidate omits Broadcom firmware, verifies required firmware before switching Bluetooth, and preserves a matching local Kinivo firmware on update. The candidate must pass a hardware test before publication. Source archive `kernel-source-v1.1.0.tar.gz` was recovered on 2026-12-19 (264,650,016 bytes, SHA-256 `8b42f0b8f5c35fa7c4b1e7e55f0e19c3c56dca20ce6b2dbb2a70c0b1b050e015`); the archive contains the upstream kernel source including the three driver source files and GPL license. Attach it alongside the candidate's final binaries. The recovered Realtek firmware binary matches linux-firmware's original Realtek update [commit 1de22a3924](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware/+/1de22a3924/) (firmware version 0xDFC6_D922; SHA-256 `1d7a9597349ad89344fa16c1913d3e39e9a12e966e417ca16871bc79bbe59edb`). The recovered Realtek configuration matches the upstream linux-firmware snapshot at `edf9a2b4e1fb70ca7d6f04a0a0a3d95ebb64a3d7` (SHA-256 `6c28a3f07c6a30ed208c4b64862a23f02b7d93543ea980edd24df16bab45095f`). The original license notice was retrieved from the same upstream revision and is included in [licenses/LICENCE.rtlwifi_firmware.txt](licenses/LICENCE.rtlwifi_firmware.txt) and the release candidate ZIP.
+
+
+### v1.1.1 maintainer hardware test (2026-12-23)
+
+- Magisk installation and reboot succeeded (maintainer-reported). Installed metadata: `version=1.1.1`, `versionCode=111`, module ID `usb_bluetooth`.
+- Boot log confirmed kernel `6.18.62-g6a08ef0fe6e1-v8`, successful Android Bluetooth disable/enable, an HCI controller at USB device path `1-1.4`, and `USB Bluetooth ON via hci1`.
+- This confirms successful startup of the v1.1.1 candidate with the maintainer's TP-Link UB600 setup. The Kinivo-specific missing/locally-provisioned firmware paths and rollback scenarios have not yet been validated on hardware for this candidate.
+- The log's initial 1970 timestamp is not used as the test date; the displayed version and subsequent actions establish the recorded boot result.
+
+The local candidate ZIP was checked for the expected driver/firmware contents and both license notices, with Broadcom firmware excluded. Its SHA-256 is `a3cfe8ea7f3584cb25f8bb73b296d976114fae7283deaa5944134c075bbcb9f2`. Before publication, confirm the upload uses this file and attach the corresponding kernel source archive.
